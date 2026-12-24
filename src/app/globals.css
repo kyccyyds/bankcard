@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant data-horizontal (&[data-orientation="horizontal"]);
+@custom-variant data-active (&:is([data-active], [data-state="active"]));
+@custom-variant data-open (&:is([data-open], [data-state="open"]));
+@custom-variant data-closed (&:is([data-closed], [data-state="closed"]));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* Keep the rotated bounding box in flow. Images are never cropped or rewritten. */
+.portrait-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.586;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 12%));
+}
+.portrait-image > img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  border-radius: 6.34% / 4%;
+}
+.portrait-image > img.portrait-turn {
+  width: 158.6%;
+  height: calc(100% / 1.586);
+  transform: translate(-50%, -50%) rotate(-90deg);
+  border-radius: 4% / 6.34%;
+}
+.portrait-card {
+  container-type: inline-size;
+}
+.portrait-card > button > span {
+  flex-direction: row-reverse;
+  /* Match a 16:10 landscape thumbnail and its standard information block. */
+  min-height: calc(62.5cqw + 8.75rem);
+}
+.portrait-slot {
+  display: grid;
+  container-type: size;
+  place-items: center;
+  min-width: 0;
+  flex: 1;
+  margin: 9px 10px 9px 0;
+}
+.portrait-slot .portrait-image {
+  width: min(100cqw, calc(100cqh / 1.586));
+}
+.portrait-card .card-info {
+  flex: none;
+  width: max(97px, 37.5%);
+  justify-content: center;
+  padding: 1rem 7px 1rem 12px;
+}
+.portrait-card .card-info h3 {
+  font-size: clamp(14px, 6cqw, 18px);
+  line-height: 1.45;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+}
+.portrait-card .card-info p {
+  margin-top: 6px;
+  font-size: clamp(12px, 4.7cqw, 14px);
+  line-height: 1.5;
+}
+.portrait-card .card-tags {
+  flex-direction: column;
+  align-items: start;
+  margin-top: 1rem;
+}
+.portrait-card .card-tags > span {
+  max-width: 100%;
+  padding-inline: 5px;
+  font-size: clamp(11px, 4.3cqw, 12px);
+}
+/* The timeline can have narrower columns than the bank view. */
+@container (width < 210px) {
+  .portrait-card .card-info {
+    padding: 8px 4px 8px 7px;
+    width: max(76px, 42%);
+  }
+  .portrait-card .card-info h3 { font-size: 13px; }
+  .portrait-card .card-tags { margin-top: 8px; gap: 4px; }
+  .portrait-card .card-tags > span { padding-inline: 3px; font-size: 10px; }
+  .portrait-slot { margin-right: 5px; }
+}
+
+/* ==================== Card Lightbox ==================== */
+
+/* 面板容器：Grid 双栏布局 */
+.lightbox-panel {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.65fr);
+  gap: 1.2rem;
+  width: min(980px, calc(100% - 2rem)) !important;
+  max-width: 980px !important;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  padding: 1rem !important;
+  border-radius: 8px !important;
+}
+
+/* 关闭按钮：白色圆形 × */
+.lightbox-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 10;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #222;
+  cursor: pointer;
+  font-size: 1.4rem;
+  line-height: 1;
+  transition: background 0.15s;
+}
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+/* 左侧：图片区域 */
+.lightbox-image-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  border-radius: 6px;
+  background: #f4f5f7;
+}
+.lightbox-image-wrap > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4% / 6.3%;
+}
+.lightbox-image-wrap .portrait-image {
+  width: min(95%, 48dvh);
+  margin-block: 0.75rem;
+}
+
+/* 正反面胶囊标签 */
+.lightbox-pill {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  background: #fde8e8;
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 右侧：信息区域 */
+.lightbox-details {
+  align-self: stretch;
+  padding-right: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* 银行名 */
+.lightbox-bank {
+  font-size: 0.9rem;
+  color: #666;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+}
+
+/* 卡片标题 */
+.lightbox-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* 字段列表 */
+.lightbox-fields {
+  display: grid;
+  gap: 0.62rem;
+  margin: 0;
+}
+.lightbox-field {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+.lightbox-field dt {
+  color: #666;
+  font-size: 0.82rem;
+}
+.lightbox-field dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+
+/* 移动端：单列布局 */
+@media (max-width: 760px) {
+  .lightbox-panel {
+    grid-template-columns: 1fr;
+  }
+  .lightbox-details {
+    padding-right: 0;
+  }
+}

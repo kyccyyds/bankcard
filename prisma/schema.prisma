@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Bank {
+  id         Int      @id @default(autoincrement())
+  bankId     String   @unique // e.g. "bocom", "river"
+  shortName  String   // e.g. "BOCOM", "RIVER"
+  name       String   // English name, e.g. "Bank of Communications"
+  localName  String   // Chinese name, e.g. "交通银行"
+  logo       String   @default("") // logo file path
+  logoHeight String   @default("3.2rem") // CSS height value
+  color      String   @default("#666666") // hex color
+  order      Int      @default(0) // display order
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  cards      Card[]
+}
+
+model Card {
+  id        Int      @id @default(autoincrement())
+  name      String   // card title, e.g. "太平洋卡"
+  nameEn    String   @default("") // English card title, e.g. "Pacific Card"
+  bankId    String   // references bank.bankId
+  bank      Bank     @relation(fields: [bankId], references: [bankId])
+  type      String   // "debit" or "credit"
+  network   String   // space-separated, e.g. "unionpay mastercard"
+  status    String   @default("active") // "active" or "inactive"
+  date      String   // YYYY-MM-DD format
+  bin       String   @default("") // BIN number
+  code      String   @default("") // card code
+  note      String   @default("") // e.g. "Scan", "Portrait"
+  imageUrl  String   // card image URL
+  imageUrlBack String @default("") // back side image URL
+  cardLayout String @default("landscape") // landscape, portrait, portrait90 (counterclockwise)
+  alt       String   @default("") // alt text for image
+  showDateOnBack Boolean @default(false) // true = show date on back side, false = front
+  showBinOnBack Boolean @default(false) // true = show BIN on back side, false = front
+  showNoteOnBack Boolean @default(false) // true = show note on back side, false = front
+  order      Int      @default(0) // display order within bank
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([bankId])
+  @@index([type])
+  @@index([network])
+  @@index([status])
+  @@index([date])
+}
